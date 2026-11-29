@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-11-29.1",
-    lastUpdate = "2026-11-29 08:30",
+    version = "2026-11-29.2",
+    lastUpdate = "2026-11-29 14:54",
     updatedBy = "DiscordBot",
 
     players = {
@@ -301,6 +301,15 @@ HuntLista_Data = {
             reason = "kurwa jebana nie potrafi auto q wylaczyc",
             addedBy = "haczkes",
             addedAt = "2026-11-14",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Maroseyka nr"] = {
+            reason = "napierdala afkow w light hope xpp",
+            addedBy = "emwues",
+            addedAt = "2026-11-29",
             note = "",
             kills = "0",
             lastKillBy = "",
