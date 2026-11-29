@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-11-24.1",
-    lastUpdate = "2026-11-24 11:36",
+    version = "2026-11-29.1",
+    lastUpdate = "2026-11-29 08:30",
     updatedBy = "DiscordBot",
 
     players = {
@@ -40,6 +40,15 @@ HuntLista_Data = {
             reason = "",
             addedBy = "haczkes",
             addedAt = "2026-11-09",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Bhalmar Furyfeet"] = {
+            reason = "",
+            addedBy = "gnatek",
+            addedAt = "2026-11-29",
             note = "",
             kills = "0",
             lastKillBy = "",
