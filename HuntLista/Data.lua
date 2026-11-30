@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-11-29.2",
-    lastUpdate = "2026-11-29 14:54",
+    version = "2026-11-30.1",
+    lastUpdate = "2026-11-30 16:02",
     updatedBy = "DiscordBot",
 
     players = {
@@ -163,9 +163,9 @@ HuntLista_Data = {
             lastKillAt = "",
         },
         ["Hacz Ling"] = {
-            reason = "zniszczyl zabawe serwerem pvp",
-            addedBy = "_uisizdz",
-            addedAt = "2026-11-21",
+            reason = "spierdalaj z tym pvp dla cweli",
+            addedBy = "grobel",
+            addedAt = "2026-11-30",
             note = "",
             kills = "0",
             lastKillBy = "",
