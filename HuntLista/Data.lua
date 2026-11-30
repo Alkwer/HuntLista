@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-11-30.1",
-    lastUpdate = "2026-11-30 16:02",
+    version = "2026-11-30.2",
+    lastUpdate = "2026-11-30 19:49",
     updatedBy = "DiscordBot",
 
     players = {
@@ -139,6 +139,15 @@ HuntLista_Data = {
             reason = "caly klan przyzwal",
             addedBy = "frethborn",
             addedAt = "2026-11-10",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Fiona Greychuck"] = {
+            reason = "daln",
+            addedBy = "frethborn",
+            addedAt = "2026-11-30",
             note = "",
             kills = "0",
             lastKillBy = "",
