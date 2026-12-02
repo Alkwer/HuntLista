@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-02.2",
-    lastUpdate = "2026-12-02 06:13",
+    version = "2026-12-02.3",
+    lastUpdate = "2026-12-02 06:15",
     updatedBy = "DiscordBot",
 
     players = {
@@ -76,6 +76,15 @@ HuntLista_Data = {
             reason = "pedal kampi na escort quescie xddd",
             addedBy = "frethborn",
             addedAt = "2026-11-10",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["coffe trop"] = {
+            reason = "najwieksza oportunistyczna krwa z 3ech",
+            addedBy = "gnatek",
+            addedAt = "2026-12-02",
             note = "",
             kills = "0",
             lastKillBy = "",
