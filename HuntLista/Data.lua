@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-02.3",
-    lastUpdate = "2026-12-02 06:15",
+    version = "2026-12-02.4",
+    lastUpdate = "2026-12-02 16:54",
     updatedBy = "DiscordBot",
 
     players = {
@@ -130,6 +130,15 @@ HuntLista_Data = {
             reason = "PEDAL",
             addedBy = "frethborn",
             addedAt = "2026-11-10",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Don Diego"] = {
+            reason = "to wy nie wiecie kim jest don diego????",
+            addedBy = "_uisizdz",
+            addedAt = "2026-12-02",
             note = "",
             kills = "0",
             lastKillBy = "",
