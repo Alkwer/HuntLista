@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-11-30.2",
-    lastUpdate = "2026-11-30 19:49",
+    version = "2026-12-02.1",
+    lastUpdate = "2026-12-02 06:12",
     updatedBy = "DiscordBot",
 
     players = {
@@ -49,6 +49,15 @@ HuntLista_Data = {
             reason = "",
             addedBy = "gnatek",
             addedAt = "2026-11-29",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["brax blackblade"] = {
+            reason = "opportunist fck nr3",
+            addedBy = "gnatek",
+            addedAt = "2026-12-02",
             note = "",
             kills = "0",
             lastKillBy = "",
