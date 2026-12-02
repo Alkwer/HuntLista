@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-02.1",
-    lastUpdate = "2026-12-02 06:12",
+    version = "2026-12-02.2",
+    lastUpdate = "2026-12-02 06:13",
     updatedBy = "DiscordBot",
 
     players = {
@@ -94,6 +94,15 @@ HuntLista_Data = {
             reason = "na afku zabil pedal",
             addedBy = "frethborn",
             addedAt = "2026-11-11",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["darktag blackmore"] = {
+            reason = "opportunist fck nr2",
+            addedBy = "gnatek",
+            addedAt = "2026-12-02",
             note = "",
             kills = "0",
             lastKillBy = "",
