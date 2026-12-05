@@ -4,7 +4,7 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-05.1",
+    version = "2026-12-05.2",
     lastUpdate = "2026-12-05 14:32",
     updatedBy = "DiscordBot",
 
@@ -463,6 +463,15 @@ HuntLista_Data = {
             reason = "cwele tylko 2v1 jak pulniesz mobki potrafia xdd",
             addedBy = "emwues",
             addedAt = "2026-11-12",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Seto Kaibá"] = {
+            reason = "hunter cwel z cipą między nogami",
+            addedBy = "jacait",
+            addedAt = "2026-12-05",
             note = "",
             kills = "0",
             lastKillBy = "",
