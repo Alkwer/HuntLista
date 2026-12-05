@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-05.15",
-    lastUpdate = "2026-12-05 16:40",
+    version = "2026-12-05.16",
+    lastUpdate = "2026-12-05 17:28",
     updatedBy = "DiscordBot",
 
     players = {
@@ -643,6 +643,15 @@ HuntLista_Data = {
             reason = "2v1 klasyczek aljancki",
             addedBy = "emwues",
             addedAt = "2026-11-19",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Windfury Poring"] = {
+            reason = "matka mu sie puszcza",
+            addedBy = "jacait",
+            addedAt = "2026-12-05",
             note = "",
             kills = "0",
             lastKillBy = "",
