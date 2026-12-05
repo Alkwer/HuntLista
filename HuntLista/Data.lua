@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-05.8",
-    lastUpdate = "2026-12-05 16:22",
+    version = "2026-12-05.9",
+    lastUpdate = "2026-12-05 16:25",
     updatedBy = "DiscordBot",
 
     players = {
@@ -553,6 +553,15 @@ HuntLista_Data = {
             reason = "do wypatroszenia szmaciarz",
             addedBy = "wicherek",
             addedAt = "2026-11-09",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Umi Windland"] = {
+            reason = "zjeb",
+            addedBy = "jacait",
+            addedAt = "2026-12-05",
             note = "",
             kills = "0",
             lastKillBy = "",
