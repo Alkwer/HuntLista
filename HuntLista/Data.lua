@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-05.14",
-    lastUpdate = "2026-12-05 16:35",
+    version = "2026-12-05.15",
+    lastUpdate = "2026-12-05 16:40",
     updatedBy = "DiscordBot",
 
     players = {
@@ -605,6 +605,15 @@ HuntLista_Data = {
         },
         ["Umi Windland"] = {
             reason = "zjeb",
+            addedBy = "jacait",
+            addedAt = "2026-12-05",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Valda Valedis"] = {
+            reason = "kolejny debil co mnie napierdala ja kbije moba szaman bez rak i zdycha XDDD",
             addedBy = "jacait",
             addedAt = "2026-12-05",
             note = "",
