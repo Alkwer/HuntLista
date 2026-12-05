@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-05.7",
-    lastUpdate = "2026-12-05 16:20",
+    version = "2026-12-05.8",
+    lastUpdate = "2026-12-05 16:22",
     updatedBy = "DiscordBot",
 
     players = {
@@ -319,6 +319,15 @@ HuntLista_Data = {
             reason = "tak jak powyżej",
             addedBy = "haczkes",
             addedAt = "2026-11-14",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Lindkun Kvistlyng"] = {
+            reason = "druid z kolgami wkaldaja se po 2 kutasy do dupy i sie cieszą",
+            addedBy = "jacait",
+            addedAt = "2026-12-05",
             note = "",
             kills = "0",
             lastKillBy = "",
