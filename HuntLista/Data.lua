@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-05.19",
-    lastUpdate = "2026-12-05 23:47",
+    version = "2026-12-05.20",
+    lastUpdate = "2026-12-05 23:51",
     updatedBy = "DiscordBot",
 
     players = {
@@ -677,6 +677,15 @@ HuntLista_Data = {
         },
         ["Windfury Poring"] = {
             reason = "matka mu sie puszcza",
+            addedBy = "jacait",
+            addedAt = "2026-12-05",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Wolfgang Ilteribile"] = {
+            reason = "glupi debil",
             addedBy = "jacait",
             addedAt = "2026-12-05",
             note = "",
