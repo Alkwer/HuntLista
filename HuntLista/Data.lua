@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-05.18",
-    lastUpdate = "2026-12-05 20:37",
+    version = "2026-12-05.19",
+    lastUpdate = "2026-12-05 23:47",
     updatedBy = "DiscordBot",
 
     players = {
@@ -589,6 +589,15 @@ HuntLista_Data = {
             reason = "jego nie bijemy owo",
             addedBy = "riolumt",
             addedAt = "2026-11-09",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Suki Preeminent"] = {
+            reason = "debil",
+            addedBy = "jacait",
+            addedAt = "2026-12-05",
             note = "",
             kills = "0",
             lastKillBy = "",
