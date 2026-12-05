@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-05.13",
-    lastUpdate = "2026-12-05 16:29",
+    version = "2026-12-05.14",
+    lastUpdate = "2026-12-05 16:35",
     updatedBy = "DiscordBot",
 
     players = {
@@ -479,6 +479,15 @@ HuntLista_Data = {
         },
         ["pek peksen"] = {
             reason = "bije przy kampie i zdycha debil",
+            addedBy = "jacait",
+            addedAt = "2026-12-05",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Rankaisia Vii"] = {
+            reason = "debil",
             addedBy = "jacait",
             addedAt = "2026-12-05",
             note = "",
