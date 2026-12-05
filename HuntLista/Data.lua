@@ -4,11 +4,20 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-05.17",
-    lastUpdate = "2026-12-05 17:28",
+    version = "2026-12-05.18",
+    lastUpdate = "2026-12-05 20:37",
     updatedBy = "DiscordBot",
 
     players = {
+        ["Abidal Nyerk"] = {
+            reason = "",
+            addedBy = "jacait",
+            addedAt = "2026-12-05",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
         ["Akaza Soryu"] = {
             reason = "",
             addedBy = "wuano",
