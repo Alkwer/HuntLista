@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-05.11",
-    lastUpdate = "2026-12-05 16:25",
+    version = "2026-12-05.12",
+    lastUpdate = "2026-12-05 16:27",
     updatedBy = "DiscordBot",
 
     players = {
@@ -256,6 +256,15 @@ HuntLista_Data = {
             reason = "cwel pierdolony",
             addedBy = "kkkelv",
             addedAt = "2026-11-21",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Humongous John"] = {
+            reason = "zjeb wariorowski kurwa debil",
+            addedBy = "jacait",
+            addedAt = "2026-12-05",
             note = "",
             kills = "0",
             lastKillBy = "",
