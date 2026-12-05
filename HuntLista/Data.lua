@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-05.6",
-    lastUpdate = "2026-12-05 16:19",
+    version = "2026-12-05.7",
+    lastUpdate = "2026-12-05 16:20",
     updatedBy = "DiscordBot",
 
     players = {
@@ -517,6 +517,15 @@ HuntLista_Data = {
             reason = "jego nie bijemy owo",
             addedBy = "riolumt",
             addedAt = "2026-11-09",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Taddy Mctotem"] = {
+            reason = "drugi przyjeb z kolegom co sie ruchaja w dupe",
+            addedBy = "jacait",
+            addedAt = "2026-12-05",
             note = "",
             kills = "0",
             lastKillBy = "",
