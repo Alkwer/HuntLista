@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-05.4",
-    lastUpdate = "2026-12-05 14:40",
+    version = "2026-12-05.5",
+    lastUpdate = "2026-12-05 14:51",
     updatedBy = "DiscordBot",
 
     players = {
@@ -80,6 +80,15 @@ HuntLista_Data = {
             kills = "1",
             lastKillBy = "frethborn",
             lastKillAt = "2026-11-12 13:09",
+        },
+        ["Burns Forever"] = {
+            reason = "kolejny przychlast pierdolony rogal jebać dziwke",
+            addedBy = "jacait",
+            addedAt = "2026-12-05",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
         },
         ["Call Hr"] = {
             reason = "pedal kampi na escort quescie xddd",
