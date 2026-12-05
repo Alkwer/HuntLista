@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-05.3",
-    lastUpdate = "2026-12-05 14:37",
+    version = "2026-12-05.4",
+    lastUpdate = "2026-12-05 14:40",
     updatedBy = "DiscordBot",
 
     players = {
@@ -409,6 +409,15 @@ HuntLista_Data = {
             reason = "cwel pierdolony",
             addedBy = "kkkelv",
             addedAt = "2026-11-14",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Nyx Leerenklinge"] = {
+            reason = "rogal high lvl napierdala se po stv XDDDD cwel jebany",
+            addedBy = "jacait",
+            addedAt = "2026-12-05",
             note = "",
             kills = "0",
             lastKillBy = "",
