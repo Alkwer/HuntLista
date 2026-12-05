@@ -4,7 +4,7 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-05.10",
+    version = "2026-12-05.11",
     lastUpdate = "2026-12-05 16:25",
     updatedBy = "DiscordBot",
 
@@ -526,6 +526,15 @@ HuntLista_Data = {
             reason = "dziwka",
             addedBy = "gnatek",
             addedAt = "2026-11-09",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Shishi Botan"] = {
+            reason = "zjeb kurwa i pedal",
+            addedBy = "jacait",
+            addedAt = "2026-12-05",
             note = "",
             kills = "0",
             lastKillBy = "",
