@@ -4,7 +4,7 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-05.16",
+    version = "2026-12-05.17",
     lastUpdate = "2026-12-05 17:28",
     updatedBy = "DiscordBot",
 
@@ -202,6 +202,15 @@ HuntLista_Data = {
             reason = "caly klan przyzwal",
             addedBy = "frethborn",
             addedAt = "2026-11-10",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Eternal Carnage"] = {
+            reason = "debil z hordy mag przyglup jebany",
+            addedBy = "jacait",
+            addedAt = "2026-12-05",
             note = "",
             kills = "0",
             lastKillBy = "",
