@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-02.4",
-    lastUpdate = "2026-12-02 16:54",
+    version = "2026-12-05.1",
+    lastUpdate = "2026-12-05 14:32",
     updatedBy = "DiscordBot",
 
     players = {
@@ -49,6 +49,15 @@ HuntLista_Data = {
             reason = "",
             addedBy = "gnatek",
             addedAt = "2026-11-29",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Bobi Mcbobsen"] = {
+            reason = "kurwa pierdolona",
+            addedBy = "jacait",
+            addedAt = "2026-12-05",
             note = "",
             kills = "0",
             lastKillBy = "",
