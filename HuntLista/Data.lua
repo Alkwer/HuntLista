@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-05.5",
-    lastUpdate = "2026-12-05 14:51",
+    version = "2026-12-05.6",
+    lastUpdate = "2026-12-05 16:19",
     updatedBy = "DiscordBot",
 
     players = {
@@ -31,6 +31,15 @@ HuntLista_Data = {
             reason = "a on kampi na ciele xddd",
             addedBy = "frethborn",
             addedAt = "2026-11-11",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Árpád Vezír"] = {
+            reason = "debil jeabyn",
+            addedBy = "jacait",
+            addedAt = "2026-12-05",
             note = "",
             kills = "0",
             lastKillBy = "",
