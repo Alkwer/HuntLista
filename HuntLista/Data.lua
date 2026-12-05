@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-05.2",
-    lastUpdate = "2026-12-05 14:32",
+    version = "2026-12-05.3",
+    lastUpdate = "2026-12-05 14:37",
     updatedBy = "DiscordBot",
 
     players = {
@@ -553,6 +553,15 @@ HuntLista_Data = {
             reason = "",
             addedBy = "grobel",
             addedAt = "2026-11-09",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Zwergo Zwergmann"] = {
+            reason = "pierdolony pies szamański",
+            addedBy = "jacait",
+            addedAt = "2026-12-05",
             note = "",
             kills = "0",
             lastKillBy = "",
