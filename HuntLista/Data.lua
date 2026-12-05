@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-05.12",
-    lastUpdate = "2026-12-05 16:27",
+    version = "2026-12-05.13",
+    lastUpdate = "2026-12-05 16:29",
     updatedBy = "DiscordBot",
 
     players = {
@@ -472,6 +472,15 @@ HuntLista_Data = {
             reason = "cwel bije tylko jak mobki spullujesz",
             addedBy = "emwues",
             addedAt = "2026-11-18",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["pek peksen"] = {
+            reason = "bije przy kampie i zdycha debil",
+            addedBy = "jacait",
+            addedAt = "2026-12-05",
             note = "",
             kills = "0",
             lastKillBy = "",
