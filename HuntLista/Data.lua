@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-05.20",
-    lastUpdate = "2026-12-05 23:51",
+    version = "2026-12-06.1",
+    lastUpdate = "2026-12-06 13:58",
     updatedBy = "DiscordBot",
 
     players = {
@@ -346,6 +346,15 @@ HuntLista_Data = {
             reason = "tak jak powyżej",
             addedBy = "haczkes",
             addedAt = "2026-11-14",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Lickmymace Honey"] = {
+            reason = "debil 2v1 jak bije 2 moby xdd aluch pierdolony cwel",
+            addedBy = "jacait",
+            addedAt = "2026-12-06",
             note = "",
             kills = "0",
             lastKillBy = "",
