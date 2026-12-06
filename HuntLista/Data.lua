@@ -4,7 +4,7 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-06.1",
+    version = "2026-12-06.2",
     lastUpdate = "2026-12-06 13:58",
     updatedBy = "DiscordBot",
 
@@ -319,6 +319,15 @@ HuntLista_Data = {
             reason = "napadl mnie 2v1 i dostal w pizde xpp",
             addedBy = "kkkelv",
             addedAt = "2026-11-13",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Kirinka Fartstarter"] = {
+            reason = "drugi cwel co lize fiuta koledze i wpierdala jego sperme przyglup",
+            addedBy = "jacait",
+            addedAt = "2026-12-06",
             note = "",
             kills = "0",
             lastKillBy = "",
