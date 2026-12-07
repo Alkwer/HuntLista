@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-06.2",
-    lastUpdate = "2026-12-06 13:58",
+    version = "2026-12-07.1",
+    lastUpdate = "2026-12-07 14:39",
     updatedBy = "DiscordBot",
 
     players = {
@@ -247,6 +247,15 @@ HuntLista_Data = {
             reason = "cwele tylko 2v1 jak pulniesz mobki potrafia xdd",
             addedBy = "emwues",
             addedAt = "2026-11-12",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Great Veins"] = {
+            reason = "debil pierdolony",
+            addedBy = "jacait",
+            addedAt = "2026-12-07",
             note = "",
             kills = "0",
             lastKillBy = "",
