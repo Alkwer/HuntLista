@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-07.1",
-    lastUpdate = "2026-12-07 14:39",
+    version = "2026-12-07.2",
+    lastUpdate = "2026-12-07 18:50",
     updatedBy = "DiscordBot",
 
     players = {
@@ -562,6 +562,15 @@ HuntLista_Data = {
             reason = "kolega cwel cwela",
             addedBy = "gnatek",
             addedAt = "2026-11-16",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Sara Targaryen"] = {
+            reason = "kampi pod SM 60 lvl debil matka mu zdechnie na malarie",
+            addedBy = "jacait",
+            addedAt = "2026-12-07",
             note = "",
             kills = "0",
             lastKillBy = "",
