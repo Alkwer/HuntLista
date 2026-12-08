@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-08.3",
-    lastUpdate = "2026-12-08 17:53",
+    version = "2026-12-08.4",
+    lastUpdate = "2026-12-08 17:54",
     updatedBy = "DiscordBot",
 
     players = {
@@ -58,6 +58,15 @@ HuntLista_Data = {
             reason = "",
             addedBy = "haczkes",
             addedAt = "2026-11-09",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Bary Graves"] = {
+            reason = "druga kurwa cweloza co ojciec napierdala fiutem w gwozdzie",
+            addedBy = "jacait",
+            addedAt = "2026-12-08",
             note = "",
             kills = "0",
             lastKillBy = "",
