@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-08.7",
-    lastUpdate = "2026-12-08 20:29",
+    version = "2026-12-08.8",
+    lastUpdate = "2026-12-08 21:18",
     updatedBy = "DiscordBot",
 
     players = {
@@ -238,6 +238,15 @@ HuntLista_Data = {
             reason = "debil z hordy mag przyglup jebany",
             addedBy = "jacait",
             addedAt = "2026-12-05",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Faramir Darkborn"] = {
+            reason = "zjeb i cwel",
+            addedBy = "jacait",
+            addedAt = "2026-12-08",
             note = "",
             kills = "0",
             lastKillBy = "",
