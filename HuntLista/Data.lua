@@ -4,7 +4,7 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-08.1",
+    version = "2026-12-08.2",
     lastUpdate = "2026-12-08 11:01",
     updatedBy = "DiscordBot",
 
@@ -607,6 +607,15 @@ HuntLista_Data = {
             reason = "hunter cwel z cipą między nogami",
             addedBy = "jacait",
             addedAt = "2026-12-05",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Shaolin Mistwalker"] = {
+            reason = "drugi zjeb kolega debila",
+            addedBy = "jacait",
+            addedAt = "2026-12-08",
             note = "",
             kills = "0",
             lastKillBy = "",
