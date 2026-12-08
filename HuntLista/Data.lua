@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-08.6",
-    lastUpdate = "2026-12-08 20:28",
+    version = "2026-12-08.7",
+    lastUpdate = "2026-12-08 20:29",
     updatedBy = "DiscordBot",
 
     players = {
@@ -121,6 +121,15 @@ HuntLista_Data = {
             reason = "pedal kampi na escort quescie xddd",
             addedBy = "frethborn",
             addedAt = "2026-11-10",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Cari Can"] = {
+            reason = "kolejny debil",
+            addedBy = "jacait",
+            addedAt = "2026-12-08",
             note = "",
             kills = "0",
             lastKillBy = "",
