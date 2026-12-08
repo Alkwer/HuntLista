@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-08.4",
-    lastUpdate = "2026-12-08 17:54",
+    version = "2026-12-08.5",
+    lastUpdate = "2026-12-08 20:28",
     updatedBy = "DiscordBot",
 
     players = {
@@ -301,6 +301,15 @@ HuntLista_Data = {
             reason = "zjeb wariorowski kurwa debil",
             addedBy = "jacait",
             addedAt = "2026-12-05",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Intercars Doteuxd"] = {
+            reason = "pedaly 1v2",
+            addedBy = "jacait",
+            addedAt = "2026-12-08",
             note = "",
             kills = "0",
             lastKillBy = "",
