@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-08.2",
-    lastUpdate = "2026-12-08 11:01",
+    version = "2026-12-08.3",
+    lastUpdate = "2026-12-08 17:53",
     updatedBy = "DiscordBot",
 
     players = {
@@ -670,6 +670,15 @@ HuntLista_Data = {
             reason = "dziwka z trudnym nickiem",
             addedBy = "gnatek",
             addedAt = "2026-11-09",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Trag Dude"] = {
+            reason = "syn kurwy co sie puszcza na komendzie i ssie fiuta za ser",
+            addedBy = "jacait",
+            addedAt = "2026-12-08",
             note = "",
             kills = "0",
             lastKillBy = "",
