@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-07.2",
-    lastUpdate = "2026-12-07 18:50",
+    version = "2026-12-08.1",
+    lastUpdate = "2026-12-08 11:01",
     updatedBy = "DiscordBot",
 
     players = {
@@ -526,6 +526,15 @@ HuntLista_Data = {
             reason = "bije przy kampie i zdycha debil",
             addedBy = "jacait",
             addedAt = "2026-12-05",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Philia Zoo"] = {
+            reason = "debil jebany na shimmering flatsach kolegow bije na low lvlu co stoja afk",
+            addedBy = "jacait",
+            addedAt = "2026-12-08",
             note = "",
             kills = "0",
             lastKillBy = "",
