@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-08.8",
-    lastUpdate = "2026-12-08 21:18",
+    version = "2026-12-08.9",
+    lastUpdate = "2026-12-08 22:20",
     updatedBy = "DiscordBot",
 
     players = {
@@ -679,6 +679,15 @@ HuntLista_Data = {
             reason = "zjeb kurwa i pedal",
             addedBy = "jacait",
             addedAt = "2026-12-05",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Sinocide Blastocide"] = {
+            reason = "debil mag nie daje inta",
+            addedBy = "jacait",
+            addedAt = "2026-12-08",
             note = "",
             kills = "0",
             lastKillBy = "",
