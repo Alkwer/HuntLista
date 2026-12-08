@@ -4,7 +4,7 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-08.5",
+    version = "2026-12-08.6",
     lastUpdate = "2026-12-08 20:28",
     updatedBy = "DiscordBot",
 
@@ -562,6 +562,15 @@ HuntLista_Data = {
             reason = "debil",
             addedBy = "jacait",
             addedAt = "2026-12-05",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Razer Sky"] = {
+            reason = "kolega pedala cwel kolejny",
+            addedBy = "jacait",
+            addedAt = "2026-12-08",
             note = "",
             kills = "0",
             lastKillBy = "",
