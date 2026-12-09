@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-08.9",
-    lastUpdate = "2026-12-08 22:20",
+    version = "2026-12-09.1",
+    lastUpdate = "2026-12-09 13:20",
     updatedBy = "DiscordBot",
 
     players = {
@@ -310,6 +310,15 @@ HuntLista_Data = {
             reason = "cwel pierdolony",
             addedBy = "kkkelv",
             addedAt = "2026-11-21",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Hugepairof Crits"] = {
+            reason = "za granie magiem pedałem i śmieciem",
+            addedBy = "frethborn",
+            addedAt = "2026-12-09",
             note = "",
             kills = "0",
             lastKillBy = "",
