@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-09.3",
-    lastUpdate = "2026-12-09 20:14",
+    version = "2026-12-09.4",
+    lastUpdate = "2026-12-09 20:26",
     updatedBy = "DiscordBot",
 
     players = {
@@ -517,6 +517,15 @@ HuntLista_Data = {
             reason = "netanyahu",
             addedBy = "frethborn",
             addedAt = "2026-11-12",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Niao Henda"] = {
+            reason = "debil rogal",
+            addedBy = "jacait",
+            addedAt = "2026-12-09",
             note = "",
             kills = "0",
             lastKillBy = "",
