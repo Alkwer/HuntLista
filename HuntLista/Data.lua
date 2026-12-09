@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-09.1",
-    lastUpdate = "2026-12-09 13:20",
+    version = "2026-12-09.2",
+    lastUpdate = "2026-12-09 18:04",
     updatedBy = "DiscordBot",
 
     players = {
@@ -409,6 +409,15 @@ HuntLista_Data = {
             reason = "tak jak powyżej",
             addedBy = "haczkes",
             addedAt = "2026-11-14",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Lav Tm"] = {
+            reason = "pedał rogue co próbował mnie zajebać na statku",
+            addedBy = "wuano",
+            addedAt = "2026-12-09",
             note = "",
             kills = "0",
             lastKillBy = "",
