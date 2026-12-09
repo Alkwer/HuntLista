@@ -89,6 +89,8 @@ function Update-Data {
     $target = Join-Path $script:addonDir "Data.lua"
     $script:lblStatus.Text = "Status: pobieranie..."
     $script:lblStatus.ForeColor = [System.Drawing.Color]::Orange
+    # The download blocks the UI thread; repaint first so the window shows that it is working.
+    if ($script:lblStatus.PSObject.Methods['Refresh']) { $script:lblStatus.Refresh() }
 
     try {
         $info = Update-HuntListaData -Uri $RawUrl -TargetPath $target

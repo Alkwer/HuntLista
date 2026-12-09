@@ -68,9 +68,8 @@ test('all addon files parse as Lua 5.1', () => {
     }
 });
 
-test('confirmed killer survives a longer friendly target and an ambiguous cached first name', () => {
+test('confirmed killer survives a longer friendly target and keeps the short message name', () => {
     scenario(`
-        HuntLista.NameCache.eve = 'Eve Innocent Longname'
         chat('You were slain by Eve.')
         tick(true)
         tick(true, 0.31)
@@ -106,7 +105,6 @@ test('a friendly target cannot become the killer when no death or damage message
 
 test('combat log is an unconfirmed attack, preserves ability text and yields to a confirmed killer', () => {
     scenario(`
-        HuntLista.NameCache.eve = 'Eve Innocent Longname'
         chat('Eve Deadly Poison II damaged You 97 Nature.')
         tick(true)
         tick(true, 0.31)
@@ -212,14 +210,13 @@ test('manual killer popup remains available without a death message', () => {
     `);
 });
 
-test('confirmed killer preserves a hyphenated surname and never expands a cached first name', () => {
+test('confirmed killer preserves a hyphenated surname and has no first-name cache', () => {
     scenario(`
-        HuntLista.NameCache.zed = 'Zed Someone Else'
         chat('You were slain by Zed Alpha-Beta.')
         tick(true)
         tick(true, 0.31)
         assert(HuntListaDeathFrame.editBox.text == 'Zed Alpha-Beta')
-        assert(HuntLista:ResolveFullName('Zed') == 'Zed')
+        assert(HuntLista.ResolveFullName == nil and HuntLista.NameCache == nil)
     `);
 });
 

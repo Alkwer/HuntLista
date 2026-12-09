@@ -14,7 +14,7 @@
 require('dotenv').config();
 const {
     Client, GatewayIntentBits, REST, Routes, SlashCommandBuilder, EmbedBuilder,
-    PermissionFlagsBits, MessageFlags,
+    PermissionFlagsBits, MessageFlags, Events,
 } = require('discord.js');
 const { Octokit } = require('octokit');
 const { createDataStore, validateNick } = require('./data');
@@ -90,7 +90,7 @@ async function registerCommands() {
     }
 }
 
-client.once('ready', () => {
+client.once(Events.ClientReady, () => {
     console.log(`Zalogowano jako ${client.user.tag}`);
 });
 
@@ -99,15 +99,13 @@ function findExactPlayer(data, nick) {
     return Object.keys(data.players).find(key => key.toLowerCase() === lower);
 }
 
-function findPlayer(data, nick) {
+// Read-only lookup: exact name first, otherwise every name starting with the given words.
+function findPlayers(data, nick) {
     const exact = findExactPlayer(data, nick);
-    if (exact) return exact;
-    const lower = nick.toLowerCase();
-    // fuzzy: pierwsze słowo (Forever)
-    return Object.keys(data.players).find(key => {
-        const k = key.toLowerCase();
-        return k === lower || k.startsWith(lower + ' ');
-    });
+    if (exact) return [exact];
+    const prefix = nick.toLowerCase() + ' ';
+    return Object.keys(data.players).filter(key => key.toLowerCase().startsWith(prefix))
+        .sort((a, b) => a.localeCompare(b));
 }
 
 function getKills(p) {
@@ -194,23 +192,55 @@ async function commandReply(sub, interaction, nick, reason, update) {
     const read = () => dataOperation(() => store.read());
 
     if (sub === 'add') {
+        let key;
+        let outcome;
+        let author = '';
         const { data } = await update(data => {
-            const key = findExactPlayer(data, nick) || nick;
-            const prev = data.players[key] || {};
-            data.players[key] = {
-                reason,
-                addedBy: user,
-                addedAt: new Date().toISOString().slice(0, 10),
-                note: prev.note || '',
-                kills: prev.kills || '0',
-                lastKillBy: prev.lastKillBy || '',
-                lastKillAt: prev.lastKillAt || '',
-            };
+            key = findExactPlayer(data, nick);
+            if (!key) {
+                key = nick;
+                outcome = 'added';
+                data.players[key] = {
+                    reason,
+                    addedBy: user,
+                    addedAt: new Date().toISOString().slice(0, 10),
+                    note: '',
+                    kills: '0',
+                    lastKillBy: '',
+                    lastKillAt: '',
+                };
+                return undefined;
+            }
+            // An existing entry keeps its author, date and counters. Only the reason may change,
+            // and only by the author of the entry or a moderator.
+            const entry = data.players[key];
+            author = entry.addedBy || '';
+            if (!reason || reason === entry.reason) {
+                outcome = 'exists';
+                return false;
+            }
+            if (author !== user && !mayModerate(interaction)) {
+                outcome = 'denied';
+                return false;
+            }
+            entry.reason = reason;
+            outcome = 'updated';
+            return undefined;
         });
-        const embed = new EmbedBuilder().setColor(0xff4444).setTitle('Dodano na Hunt Listę')
+        if (outcome === 'exists') {
+            return { content: `**${key}** już jest na liście (dodał: ${author || '—'}). `
+                + 'Aby zmienić powód, podaj nowy powód.' };
+        }
+        if (outcome === 'denied') {
+            return { content: `**${key}** już jest na liście (dodał: ${author || '—'}). `
+                + 'Powód może zmienić autor wpisu, Administrator lub moderator Hunt Listy.' };
+        }
+        const added = outcome === 'added';
+        const embed = new EmbedBuilder().setColor(0xff4444)
+            .setTitle(added ? 'Dodano na Hunt Listę' : 'Zaktualizowano powód')
             .addFields(
-                { name: 'Nick', value: nick, inline: true },
-                { name: 'Dodał', value: user, inline: true },
+                { name: 'Nick', value: key, inline: true },
+                { name: added ? 'Dodał' : 'Zmienił', value: user, inline: true },
                 { name: 'Powód', value: reason || '—', inline: false },
                 { name: 'Wersja danych', value: data.version, inline: true },
             ).setFooter({ text: 'Wypchnięto na GitHub – zaktualizujcie addon w grze' });
@@ -242,8 +272,13 @@ async function commandReply(sub, interaction, nick, reason, update) {
     }
     else if (sub === 'info') {
         const data = await read();
-        const found = findPlayer(data, nick);
-        if (!found) return { content: `Nie ma **${nick}** na liście.` };
+        const matches = findPlayers(data, nick);
+        if (!matches.length) return { content: `Nie ma **${nick}** na liście.` };
+        if (matches.length > 1) {
+            return { content: shorten(`Pasuje kilku graczy: ${matches.map(name => `**${name}**`).join(', ')}. `
+                + 'Podaj pełny nick.', 2000) };
+        }
+        const [found] = matches;
         const p = data.players[found];
         const embed = new EmbedBuilder().setColor(0xff4444).setTitle(found.slice(0, 256))
             .addFields(
@@ -269,10 +304,6 @@ async function commandReply(sub, interaction, nick, reason, update) {
             p.kills = String(newCount);
             p.lastKillBy = user;
             p.lastKillAt = new Date().toISOString().slice(0, 16).replace('T', ' ');
-            if (!p.reason) p.reason = p.reason || '';
-            if (!p.addedBy) p.addedBy = p.addedBy || '';
-            if (!p.addedAt) p.addedAt = p.addedAt || '';
-            if (!p.note) p.note = p.note || '';
         });
         if (!changed) {
             return { content: `Nie ma pełnego nicku **${nick}** na liście. Sprawdź /hunt list lub dodaj gracza przez /hunt add.` };

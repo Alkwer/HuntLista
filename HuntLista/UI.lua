@@ -6,6 +6,7 @@ local addonName, ns = ...
 local HL = ns.HL or HuntLista
 
 local listFrame
+local rows = {}
 
 local SOUND_ORDER = { "raid", "alarm", "bell", "tell", "map", "level", "aggro", "pvp", "gong" }
 
@@ -160,17 +161,52 @@ local function CreateListFrame()
     return f
 end
 
+-- WoW never frees frames, so rows are created once and reused on every refresh.
+local function GetRow(content, index)
+    local row = rows[index]
+    if row then return row end
+
+    row = CreateFrame("Frame", nil, content)
+    row:SetSize(390, 36)
+    row:SetPoint("TOPLEFT", 0, -4 - (index - 1) * 38)
+
+    local bg = row:CreateTexture(nil, "BACKGROUND")
+    bg:SetAllPoints()
+    bg:SetColorTexture(0.12, 0.12, 0.12, 0.6)
+
+    local icon = row:CreateTexture(nil, "OVERLAY")
+    icon:SetSize(16, 16)
+    icon:SetPoint("LEFT", 6, 0)
+    icon:SetTexture("Interface\\TargetingFrame\\UI-RaidTargetingIcon_8")
+    icon:SetVertexColor(1, 0.2, 0.2)
+
+    row.nameText = row:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    row.nameText:SetPoint("LEFT", icon, "RIGHT", 8, 6)
+    row.nameText:SetTextColor(1, 0.85, 0.4)
+
+    row.killText = row:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    row.killText:SetPoint("LEFT", row.nameText, "RIGHT", 8, 0)
+    row.killText:SetTextColor(0.4, 1, 0.4)
+
+    row.reasonText = row:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    row.reasonText:SetPoint("LEFT", icon, "RIGHT", 8, -10)
+    row.reasonText:SetTextColor(0.75, 0.75, 0.75)
+
+    row.byText = row:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    row.byText:SetPoint("RIGHT", -8, 0)
+    row.byText:SetTextColor(0.5, 0.5, 0.5)
+
+    rows[index] = row
+    return row
+end
+
 function HL:RefreshList()
     local f = CreateListFrame()
     local content = f.content
 
     UpdateSoundUI(f)
 
-    for i = content:GetNumChildren(), 1, -1 do
-        local child = select(i, content:GetChildren())
-        child:Hide()
-        child:SetParent(nil)
-    end
+    for _, row in ipairs(rows) do row:Hide() end
     if content.emptyLabel then
         content.emptyLabel:Hide()
     end
@@ -205,49 +241,20 @@ function HL:RefreshList()
         empty:Show()
         content:SetHeight(40)
     else
-        for _, info in ipairs(players) do
-            local row = CreateFrame("Frame", nil, content)
-            row:SetSize(390, 36)
-            row:SetPoint("TOPLEFT", 0, y)
-
-            local bg = row:CreateTexture(nil, "BACKGROUND")
-            bg:SetAllPoints()
-            bg:SetColorTexture(0.12, 0.12, 0.12, 0.6)
-
-            local icon = row:CreateTexture(nil, "OVERLAY")
-            icon:SetSize(16, 16)
-            icon:SetPoint("LEFT", 6, 0)
-            icon:SetTexture("Interface\\TargetingFrame\\UI-RaidTargetingIcon_8")
-            icon:SetVertexColor(1, 0.2, 0.2)
-
-            local nameFS = row:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-            nameFS:SetPoint("LEFT", icon, "RIGHT", 8, 6)
-            nameFS:SetTextColor(1, 0.85, 0.4)
-            nameFS:SetText(info.name or "?")
+        for index, info in ipairs(players) do
+            local row = GetRow(content, index)
+            row.nameText:SetText(info.name or "?")
 
             local kills = tonumber(info.kills) or 0
-            if kills > 0 then
-                local killTxt = row:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-                killTxt:SetPoint("LEFT", nameFS, "RIGHT", 8, 0)
-                killTxt:SetTextColor(0.4, 1, 0.4)
-                killTxt:SetText("x" .. kills)
-            end
+            row.killText:SetText(kills > 0 and ("x" .. kills) or "")
 
-            local reasonFS = row:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-            reasonFS:SetPoint("LEFT", icon, "RIGHT", 8, -10)
-            reasonFS:SetTextColor(0.75, 0.75, 0.75)
             local extra = info.reason or ""
             if info.note and info.note ~= "" then
                 extra = extra .. (extra ~= "" and " - " or "") .. info.note
             end
-            reasonFS:SetText(extra ~= "" and extra or "-")
-
-            if info.addedBy and info.addedBy ~= "" then
-                local by = row:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-                by:SetPoint("RIGHT", -8, 0)
-                by:SetTextColor(0.5, 0.5, 0.5)
-                by:SetText(info.addedBy)
-            end
+            row.reasonText:SetText(extra ~= "" and extra or "-")
+            row.byText:SetText(info.addedBy or "")
+            row:Show()
 
             y = y - 38
         end
@@ -265,15 +272,39 @@ function HL:ToggleList()
     end
 end
 
+local function SavedMinimapPosition()
+    local pos = HuntListaDB and HuntListaDB.minimapPos
+    if type(pos) ~= "table" or type(pos.point) ~= "string" or type(pos.relativePoint) ~= "string"
+        or type(pos.x) ~= "number" or type(pos.y) ~= "number" then
+        return nil
+    end
+    return pos
+end
+
 local function CreateMinimapButton()
     local btn = CreateFrame("Button", "HuntListaMinimapButton", Minimap)
     btn:SetSize(32, 32)
     btn:SetFrameStrata("MEDIUM")
-    btn:SetPoint("TOPLEFT", Minimap, "TOPLEFT", 0, 0)
+    local pos = SavedMinimapPosition()
+    if pos then
+        btn:SetPoint(pos.point, UIParent, pos.relativePoint, pos.x, pos.y)
+    else
+        btn:SetPoint("TOPLEFT", Minimap, "TOPLEFT", 0, 0)
+    end
     btn:SetMovable(true)
+    btn:SetClampedToScreen(true)
     btn:RegisterForDrag("LeftButton")
     btn:SetScript("OnDragStart", function(self) self:StartMoving() end)
-    btn:SetScript("OnDragStop", function(self) self:StopMovingOrSizing() end)
+    btn:SetScript("OnDragStop", function(self)
+        self:StopMovingOrSizing()
+        -- Store the position relative to the screen so it survives /reload.
+        local point, _, relativePoint, x, y = self:GetPoint(1)
+        if HuntListaDB and point then
+            HuntListaDB.minimapPos = { point = point, relativePoint = relativePoint or point, x = x or 0, y = y or 0 }
+            self:ClearAllPoints()
+            self:SetPoint(point, UIParent, relativePoint or point, x or 0, y or 0)
+        end
+    end)
 
     btn.icon = btn:CreateTexture(nil, "BACKGROUND")
     btn.icon:SetSize(20, 20)

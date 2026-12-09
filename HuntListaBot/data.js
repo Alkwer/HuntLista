@@ -12,10 +12,12 @@ function luaString(value) {
 }
 
 function validateNick(nick) {
-    if (typeof nick !== 'string' || !nick.trim() || nick.length > 64 || /[\x00-\x1f\x7f]/.test(nick)) {
-        throw new Error('Nick musi mieć od 1 do 64 znaków, bez znaków sterujących.');
+    // The addon never matches names containing '|' (WoW escape sequences), so reject them here.
+    if (typeof nick !== 'string' || !nick.trim() || nick.length > 64 || /[\x00-\x1f\x7f|]/.test(nick)) {
+        throw new Error('Nick musi mieć od 1 do 64 znaków, bez znaków sterujących i znaku |.');
     }
-    return nick.trim();
+    // Game names never contain repeated spaces; collapse them so the entry can match in game.
+    return nick.trim().replace(/\s+/g, ' ');
 }
 
 function checkFields(value, allowed, required = allowed) {
@@ -114,6 +116,9 @@ function bumpVersion(data) {
     data.updatedBy = 'DiscordBot';
 }
 
+// GitHub answers 409 when the file changed after it was read; nothing was written then.
+const maxWriteAttempts = 3;
+
 function createDataStore(octokit, repository) {
     let pending = Promise.resolve();
     async function readSnapshot() {
@@ -130,15 +135,22 @@ function createDataStore(octokit, repository) {
         async read() { return (await readSnapshot()).data; },
         update(change) {
             const result = pending.then(async () => {
-                const { data, sha } = await readSnapshot();
-                if (change(data) === false) return { changed: false, data };
-                bumpVersion(data);
-                const content = Buffer.from(generateLua(data), 'utf8').toString('base64');
-                await octokit.rest.repos.createOrUpdateFileContents({
-                    ...repository, sha, content,
-                    message: `Hunt Lista update ${data.version} (${Object.keys(data.players).length} graczy)`,
-                });
-                return { changed: true, data };
+                for (let attempt = 1; ; attempt++) {
+                    const { data, sha } = await readSnapshot();
+                    if (change(data) === false) return { changed: false, data };
+                    bumpVersion(data);
+                    const content = Buffer.from(generateLua(data), 'utf8').toString('base64');
+                    try {
+                        await octokit.rest.repos.createOrUpdateFileContents({
+                            ...repository, sha, content,
+                            message: `Hunt Lista update ${data.version} (${Object.keys(data.players).length} graczy)`,
+                        });
+                        return { changed: true, data };
+                    } catch (error) {
+                        // Re-read and re-apply the change on top of the newer file.
+                        if (error?.status !== 409 || attempt >= maxWriteAttempts) throw error;
+                    }
+                }
             });
             pending = result.catch(() => {});
             return result;

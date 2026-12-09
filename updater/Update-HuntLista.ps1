@@ -27,11 +27,11 @@ Write-Host ""
 # --- folder addona ---
 $addonDir = $null
 
-if (Test-Path $ConfigFile) {
-    $saved = (Get-Content $ConfigFile -Raw -ErrorAction SilentlyContinue)
+if (Test-Path -LiteralPath $ConfigFile -PathType Leaf) {
+    $saved = (Get-Content -LiteralPath $ConfigFile -Raw -ErrorAction SilentlyContinue)
     if ($saved) {
         $saved = $saved.Trim()
-        if ($saved -and (Test-Path $saved)) {
+        if ($saved -and (Test-Path -LiteralPath $saved -PathType Container)) {
             $addonDir = $saved
             Write-Host "  Znaleziono zapisana sciezke." -ForegroundColor DarkGray
         }
@@ -46,11 +46,10 @@ if (-not $addonDir) {
         "D:\World of Warcraft\_forever_\Interface\AddOns\HuntLista",
         "E:\World of Warcraft\_forever_\Interface\AddOns\HuntLista",
         "C:\Games\World of Warcraft\_forever_\Interface\AddOns\HuntLista",
-        "D:\Games\World of Warcraft\_forever_\Interface\AddOns\HuntLista",
-        "C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\HuntLista"
+        "D:\Games\World of Warcraft\_forever_\Interface\AddOns\HuntLista"
     )
     foreach ($p in $candidates) {
-        if (Test-Path $p) {
+        if (Test-Path -LiteralPath $p -PathType Container) {
             $addonDir = $p
             Write-Host "  Automatycznie znaleziono folder addona." -ForegroundColor DarkGray
             break
@@ -67,15 +66,15 @@ if (-not $addonDir) {
     Write-Host ""
     $inputPath = Read-Host "  Sciezka"
     $inputPath = $inputPath.Trim().Trim('"').Trim("'")
-    if (-not $inputPath -or -not (Test-Path $inputPath)) {
+    if (-not $inputPath -or -not (Test-Path -LiteralPath $inputPath -PathType Container)) {
         Write-Host ""
-        Write-Host "  [BLAD] Taka sciezka nie istnieje." -ForegroundColor Red
+        Write-Host "  [BLAD] Taki folder nie istnieje." -ForegroundColor Red
         Pause-Exit 1
     }
     $addonDir = $inputPath
 }
 
-try { $addonDir | Set-Content -Path $ConfigFile -Encoding UTF8 -Force } catch {}
+try { $addonDir | Set-Content -LiteralPath $ConfigFile -Encoding UTF8 -Force } catch {}
 
 $targetFile = Join-Path $addonDir "Data.lua"
 
@@ -85,7 +84,7 @@ Write-Host "  Plik docelowy : $targetFile" -ForegroundColor DarkGray
 Write-Host "  Zrodlo        : $RawUrl" -ForegroundColor DarkGray
 Write-Host ""
 
-if (-not (Test-Path $addonDir)) {
+if (-not (Test-Path -LiteralPath $addonDir -PathType Container)) {
     Write-Host "  [BLAD] Folder addona nie istnieje." -ForegroundColor Red
     Write-Host "  Usun updater-config.txt i sprobuj ponownie." -ForegroundColor Yellow
     Pause-Exit 1

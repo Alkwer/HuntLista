@@ -174,6 +174,16 @@ test('Windows PowerShell 5.1 validates Lua and preserves live data and backups o
         assert.match(good.stdout, /AKTUALIZACJA UDANA/);
         assert.equal(fs.readFileSync(path.join(directory, 'Data.lua'), 'utf8'), valid);
         assert.equal(fs.readFileSync(path.join(directory, 'Data.lua.bak'), 'utf8'), before);
+
+        // A saved folder containing wildcard characters is used literally.
+        const literalDirectory = path.join(directory, 'gui-path[1]');
+        fs.mkdirSync(literalDirectory);
+        fs.writeFileSync(path.join(directory, 'updater-config.txt'), literalDirectory, 'utf8');
+        const literal = runCli('valid');
+        assert.ifError(literal.error);
+        assert.equal(literal.status, 0, literal.stdout + literal.stderr);
+        assert.equal(fs.readFileSync(path.join(literalDirectory, 'Data.lua'), 'utf8'), valid);
+        assert.equal(fs.readFileSync(path.join(directory, 'Data.lua'), 'utf8'), valid);
     } finally {
         // Only this test's flat, freshly-created directory is removed; no recursive deletion.
         for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {

@@ -18,8 +18,6 @@ local deathObservedAt = 0
 local CHAT_MAX_AGE = 12
 local KILLER_MESSAGE_MAX_AGE = 5
 
-HL.NameCache = HL.NameCache or {}
-
 local function CleanPlayerName(name)
     if issecretvalue and issecretvalue(name) then return nil end
     if type(name) ~= "string" or name == "" then return nil end
@@ -53,59 +51,11 @@ local function CleanPlayerName(name)
     return nil
 end
 
-local function FirstWord(name)
-    if not name or type(name) ~= "string" then return nil end
-    local ok, w = pcall(function()
-        return strlower(strtrim(name):match("^(%S+)") or name)
-    end)
-    if ok then return w end
-    return nil
-end
-
-function HL:CacheFullName(full)
-    full = CleanPlayerName(full)
-    if not full then return end
-    local fw = FirstWord(full)
-    if not fw or #fw < 2 then return end
-    local prev = HL.NameCache[fw]
-    if not prev or (#full > #prev) then
-        HL.NameCache[fw] = full
-    end
-end
-
-local function SeedCacheFromData()
-    if not HuntLista_Data or not HuntLista_Data.players then return end
-    for name, _ in pairs(HuntLista_Data.players) do
-        HL:CacheFullName(name)
-    end
-end
-
-function HL:ResolveFullName(name)
-    return CleanPlayerName(name)
-end
-
-local function SafeUnitName(unit)
-    if not unit or not UnitExists(unit) then return nil end
-    local ok, n = pcall(function() return HL:GetUnitFullName(unit) end)
-    if not ok or type(n) ~= "string" then return nil end
-    if issecretvalue and issecretvalue(n) then return nil end
-    n = CleanPlayerName(n)
-    if not n then return nil end
-    return HL:ResolveFullName(n) or n
-end
-
-function HL:CacheUnit(unit)
-    if not unit or not UnitExists(unit) then return end
-    if not UnitIsPlayer(unit) then return end
-    local n = SafeUnitName(unit)
-    if n then HL:CacheFullName(n) end
-end
-
 local function RememberAttacker(name, reason)
     name = CleanPlayerName(name)
     if not name then return end
 
-    -- Zachowaj tekst z komunikatu. Cache pierwszego slowa moze wskazywac inna osobe.
+    -- Zachowaj tekst z komunikatu; nie uzupelniaj nicku po pierwszym slowie.
     if reason == "chat" then
         lastKillerName = name
         lastKillerTime = GetTime()
@@ -400,13 +350,9 @@ poll:SetScript("OnUpdate", function(self, elapsed)
 end)
 
 function HL:InitDeathModule()
-    SeedCacheFromData()
     print("|cff00ff00Hunt Lista|r Death.lua OK (Forever combat log)")
 end
 
 HuntLista.ShowKillerPopup = HL.ShowKillerPopup
 HuntLista.HideKillerPopup = HL.HideKillerPopup
-HuntLista.CacheUnit = HL.CacheUnit
-HuntLista.CacheFullName = HL.CacheFullName
-HuntLista.ResolveFullName = HL.ResolveFullName
 HuntLista.InitDeathModule = HL.InitDeathModule
