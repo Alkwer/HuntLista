@@ -198,3 +198,25 @@ test('/hl reload clearly instructs a game UI reload instead of claiming disk dat
         assert(#logs == 1 and logs[1]:find('/reload', 1, true) and logs[1]:find('dysku', 1, true))
     `);
 });
+
+test('slash commands match case-insensitively but keep player names as typed', () => {
+    scenario(`
+        local shown
+        HuntLista.ShowKillerPopup = function(_, name) shown = name end
+        command('killer Mega Chad')
+        assert(shown == 'Mega Chad', tostring(shown))
+        command('KILLER Zed Alpha-Beta')
+        assert(shown == 'Zed Alpha-Beta', tostring(shown))
+        command('kill mega enemy')
+        local hint
+        for _, message in ipairs(logs) do
+            if message:find('Zglos tez', 1, true) then hint = message end
+        end
+        assert(hint and hint:find('/hunt kill Mega Enemy', 1, true), tostring(hint))
+        logs = {}
+        command('KillReset Mega Enemy')
+        assert(logs[#logs]:find('wyzerowano: Mega Enemy', 1, true), logs[#logs])
+        command('killreset')
+        assert(HuntLista:GetKillCount('Mega Enemy') == 0)
+    `);
+});

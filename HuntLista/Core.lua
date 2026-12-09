@@ -6,7 +6,7 @@ local addonName, ns = ...
 HuntLista = HuntLista or {}
 local HL = HuntLista
 
-HL.version = "1.3.10"
+HL.version = "1.3.11"
 HL.dataVersion = (HuntLista_Data and HuntLista_Data.version) or "brak"
 
 local defaults = {
@@ -92,7 +92,6 @@ local function RebuildLookup()
             lastKillBy = info.lastKillBy or "",
             lastKillAt = info.lastKillAt or "",
         }
-        if HL.CacheFullName then pcall(function() HL:CacheFullName(name) end) end
     end
     HL.dataVersion = (HuntLista_Data and HuntLista_Data.version) or "brak"
 end
@@ -153,7 +152,6 @@ end
 
 local function SafeCacheUnit(unit)
     if HL.CacheKillUnit then HL:CacheKillUnit(unit) end
-    if HL.CacheUnit then pcall(function() HL:CacheUnit(unit) end) end
 end
 
 local frame = CreateFrame("Frame")
@@ -179,7 +177,6 @@ frame:SetScript("OnEvent", function(self, event, ...)
         if HL.InitDeathModule then pcall(function() HL:InitDeathModule() end) end
     elseif event == "PLAYER_TARGET_CHANGED" then
         SafeCacheUnit("target")
-        if HL.OnTargetChangedDeath then pcall(function() HL:OnTargetChangedDeath() end) end
         HL:CheckUnit("target")
     elseif event == "UPDATE_MOUSEOVER_UNIT" then
         SafeCacheUnit("mouseover")
@@ -195,8 +192,11 @@ end)
 
 SLASH_HUNTLISTA1 = "/hl"
 SLASH_HUNTLISTA2 = "/huntlista"
-SlashCmdList["HUNTLISTA"] = function(msg)
-    msg = strtrim(strlower(msg or ""))
+SlashCmdList["HUNTLISTA"] = function(input)
+    -- Match commands case-insensitively, but keep player names as typed.
+    local raw = strtrim(input or "")
+    local msg = strlower(raw)
+    local arg = raw:match("^%S+%s+(.+)$")
     if not HuntListaDB then HuntListaDB = {} end
 
     if msg == "close" then
@@ -248,13 +248,13 @@ SlashCmdList["HUNTLISTA"] = function(msg)
     elseif msg == "killreset all confirm" or msg == "resetkills all confirm" then
         if HL.ResetKills then HL:ResetKills(nil) end
     elseif msg:match("^killreset%s+") or msg:match("^resetkills%s+") then
-        local who = msg:match("^killreset%s+(.+)$") or msg:match("^resetkills%s+(.+)$")
-        if HL.ResetKills then HL:ResetKills(who) end
+        if HL.ResetKills then HL:ResetKills(arg) end
     elseif msg:match("^kill%s+") then
-        local who = msg:match("^kill%s+(.+)$")
+        local who = arg
         if who and HL.RecordKill then
             if HL:RecordKill(who, "manual") then
-                print("|cffaaaaaaZglos tez na Discord: /hunt kill " .. who .. "|r")
+                local info = HL:GetInfo(who)
+                print("|cffaaaaaaZglos tez na Discord: /hunt kill " .. ((info and info.name) or who) .. "|r")
             else
                 print("Nie naliczono zabojstwa. Podaj pelny, jednoznaczny nick z listy; nie powtarzaj w ciagu 3 sekund.")
             end
@@ -273,7 +273,7 @@ SlashCmdList["HUNTLISTA"] = function(msg)
         print("death popup: OFF")
     elseif msg == "killer" or msg:match("^killer%s+") then
         if not HL.ShowKillerPopup then print("|cffff0000Hunt Lista|r modul Death nie zaladowany."); return end
-        local name = msg:match("^killer%s+(.+)$")
+        local name = arg
         if name and name ~= "" then HL:ShowKillerPopup(name)
         elseif HL:GetUnitFullName("target") then HL:ShowKillerPopup(HL:GetUnitFullName("target"))
         else HL:ShowKillerPopup("Test Nick") end

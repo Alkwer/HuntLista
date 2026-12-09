@@ -16,7 +16,10 @@ async function startBot(env = {}) {
         constructor() { this.user = { tag: 'test-bot' }; }
         once(name, handler) { handlers[name] = handler; }
         on(name, handler) { handlers[name] = handler; }
-        async login() { handlers.ready(); }
+        async login() {
+            assert.equal(handlers.ready, undefined, 'deprecated ready event');
+            handlers[discord.Events.ClientReady]();
+        }
     }
     class REST {
         setToken() { return this; }
@@ -106,7 +109,7 @@ test('actual command handler recovers the remote list without reading any local 
 
 test('invalid nick and too-long reason do not write or report success', async () => {
     const bot = await startBot();
-    for (const [nick, reason] of [[' ', ''], ['Bad\nNick', ''], ['Good Nick', 'x'.repeat(1025)]]) {
+    for (const [nick, reason] of [[' ', ''], ['Bad\nNick', ''], ['Bad|Nick', ''], ['Good Nick', 'x'.repeat(1025)]]) {
         const reply = await bot.command('add', nick, reason);
         assert.equal(reply.flags, discord.MessageFlags.Ephemeral);
         assert.equal(reply.embeds, undefined);
@@ -257,9 +260,10 @@ test('only administrators and configured moderators can remove or reset, regardl
             memberPermissions: new discord.PermissionsBitField(discord.PermissionFlagsBits.ManageGuild),
         },
     ];
-    for (const member of contexts) {
+    for (const [index, member] of contexts.entries()) {
         const added = await bot.command('add', 'Audit Player', '', 1, member);
-        assert.equal(added.embeds[0].data.title, 'Dodano na Hunt Listę');
+        if (index === 0) assert.equal(added.embeds[0].data.title, 'Dodano na Hunt Listę');
+        else assert.match(added.content, /już jest na liście/);
         const kill = await bot.command('kill', 'Audit Player', '', 2, member);
         assert.equal(kill.embeds[0].data.title, 'Zabójstwo zapisane');
 
@@ -296,7 +300,47 @@ test('only administrators and configured moderators can remove or reset, regardl
         const remove = await bot.command('remove', 'Audit Player', '', 1, moderator);
         assert.match(remove.content, /Usunięto/);
     }
-    assert.equal(bot.writes, 16);
+    assert.equal(bot.writes, 14);
+});
+
+test('re-adding an existing player keeps author, date and kills; only the author or a moderator changes the reason', async () => {
+    const bot = await startBot({ MODERATOR_ROLE_IDS: '222' });
+    const member = (username, roles = []) => ({
+        user: { username }, member: { roles }, memberPermissions: new discord.PermissionsBitField(),
+    });
+    await bot.command('add', 'Audit Player', 'original', 1, member('author'));
+    await bot.command('kill', 'Audit Player', '', 2, member('author'));
+    const stored = () => parseDataLua(bot.remote).players['Audit Player'];
+    const before = stored();
+    const writes = bot.writes;
+
+    const same = await bot.command('add', 'audit player', '', 1, member('other'));
+    assert.match(same.content, /Audit Player.*już jest na liście.*dodał: author/);
+    const denied = await bot.command('add', 'AUDIT PLAYER', 'overwrite', 1, member('other'));
+    assert.match(denied.content, /autor wpisu, Administrator lub moderator/);
+    assert.equal(bot.writes, writes);
+    assert.deepEqual(stored(), before);
+
+    const own = await bot.command('add', 'Audit Player', 'by author', 1, member('author'));
+    assert.equal(own.embeds[0].data.title, 'Zaktualizowano powód');
+    assert.deepEqual({ ...stored() }, { ...before, reason: 'by author' });
+
+    const moderated = await bot.command('add', 'Audit Player', 'by moderator', 1, member('mod', ['222']));
+    assert.equal(moderated.embeds[0].data.fields[1].value, 'mod');
+    assert.deepEqual({ ...stored() }, { ...before, reason: 'by moderator' });
+    assert.equal(bot.writes, writes + 2);
+});
+
+test('info accepts a full nick or a unique first name and lists ambiguous matches', async () => {
+    const bot = await startBot();
+    await bot.command('add', 'Audit Alpha', 'first');
+    assert.equal((await bot.command('info', 'audit')).embeds[0].data.title, 'Audit Alpha');
+    await bot.command('add', 'Audit Beta', 'second');
+    const ambiguous = await bot.command('info', 'Audit');
+    assert.match(ambiguous.content, /Pasuje kilku graczy: \*\*Audit Alpha\*\*, \*\*Audit Beta\*\*/);
+    assert.equal((await bot.command('info', 'audit beta')).embeds[0].data.title, 'Audit Beta');
+    await bot.command('add', 'Audit', 'exact');
+    assert.equal((await bot.command('info', 'AUDIT')).embeds[0].data.title, 'Audit');
 });
 
 test('list preserves full rows across exact embed limits and splits oversized Unicode text safely', async () => {

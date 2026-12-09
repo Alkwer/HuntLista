@@ -84,8 +84,10 @@ npm start
 - `/hunt remove <nick>`
 - `/hunt list [strona]`
 - `/hunt info <nick>`
+- `/hunt kill <nick> [ile]`
 - `/hunt kills [strona]`
+- `/hunt killreset <nick>`
 
-Komendy działają wyłącznie na serwerze wskazanym przez `GUILD_ID`. Domyślnie zapis jest dostępny administratorom; opcjonalne `CONTRIBUTOR_ROLE_IDS` i `MODERATOR_ROLE_IDS` nadają dostęp do odpowiednich operacji. Szczegóły uprawnień i migracji: [główne README](../README.md#discord-bot-dla-adminów).
+Komendy działają wyłącznie na serwerze wskazanym przez `GUILD_ID`. Każdy członek serwera może dodawać graczy i zabójstwa; zmianę powodu cudzego wpisu, `remove` i `killreset` wykonuje Administrator lub rola z `MODERATOR_ROLE_IDS`. Szczegóły uprawnień i migracji: [główne README](../README.md#discord-bot-dla-adminów).
 
 Po każdej zmianie bot pushuje nowy `Data.lua` na GitHub.

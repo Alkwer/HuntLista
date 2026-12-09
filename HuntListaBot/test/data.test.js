@@ -91,7 +91,10 @@ test('parser rejects executable code, duplicate keys and unsupported schemas', (
 test('new nick validation preserves spaces and Unicode, rejects empty/control/oversized input', () => {
     assert.equal(validateNick('  Mega Chad  '), 'Mega Chad');
     assert.equal(validateNick('Tollwütige Fledermaus'), 'Tollwütige Fledermaus');
-    for (const nick of ['', '  ', 'nick\nname', 'a'.repeat(65), null]) assert.throws(() => validateNick(nick));
+    assert.equal(validateNick('Mega   Chad'), 'Mega Chad');
+    for (const nick of ['', '  ', 'nick\nname', 'a'.repeat(65), null, 'Mega|Chad', '|cffff0000Red']) {
+        assert.throws(() => validateNick(nick));
+    }
 });
 
 test('long Lua strings normalize line endings like Lua, while escaped CRLF stays literal', () => {
@@ -151,11 +154,42 @@ test('conflict/write failure does not retain a pending mutation; next command re
     const fake = github();
     fake.writeError = Object.assign(new Error('Conflict'), { status: 409 });
     await assert.rejects(fake.store.update(data => { data.players.Failed = player; }));
+    assert.equal(fake.reads, 3, 'a persistent conflict is retried a bounded number of times');
     fake.writeError = null;
     await fake.store.update(data => { data.players.Success = player; });
-    assert.equal(fake.reads, 2);
+    assert.equal(fake.reads, 4);
     assert.equal(Object.hasOwn(parseDataLua(fake.content).players, 'Failed'), false);
     assert.ok(parseDataLua(fake.content).players.Success);
+});
+
+test('a SHA conflict re-reads the newer file and re-applies the change on top of it', async () => {
+    const fake = github();
+    const write = fake.client.rest.repos.createOrUpdateFileContents;
+    let conflicts = 0;
+    fake.client.rest.repos.createOrUpdateFileContents = async request => {
+        if (conflicts++ === 0) {
+            // Someone else commits between our read and our write.
+            const external = parseDataLua(fake.content);
+            external.players['External Edit'] = player;
+            fake.content = generateLua(external);
+            fake.sha = '2';
+            throw Object.assign(new Error('Conflict'), { status: 409 });
+        }
+        return write(request);
+    };
+    const result = await fake.store.update(data => { data.players.Mine = player; });
+    assert.equal(result.changed, true);
+    assert.equal(fake.reads, 2);
+    assert.deepEqual(fake.writes.map(request => request.sha), ['2']);
+    const players = parseDataLua(fake.content).players;
+    assert.ok(players['External Edit'] && players.Mine);
+});
+
+test('non-conflict write errors are not retried', async () => {
+    const fake = github();
+    fake.writeError = Object.assign(new Error('Server error'), { status: 500 });
+    await assert.rejects(fake.store.update(data => { data.players.Failed = player; }));
+    assert.equal(fake.reads, 1);
 });
 
 test('no-op removal does not publish or bump the version', async () => {

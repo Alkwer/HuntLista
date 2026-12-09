@@ -155,10 +155,10 @@ Folder: [`HuntListaBot/`](https://github.com/frethborn/HuntLista/tree/main/HuntL
 
 | Komenda | Opis |
 |--------|------|
-| `/hunt add <nick> [powód]` | Dodaje gracza na listę |
+| `/hunt add <nick> [powód]` | Dodaje gracza na listę; przy istniejącym wpisie zmienia tylko powód |
 | `/hunt remove <nick>` | Usuwa z listy |
 | `/hunt list [strona]` | Pokazuje listę, np. `/hunt list strona:2` |
-| `/hunt info <nick>` | Szczegóły wpisu |
+| `/hunt info <nick>` | Szczegóły wpisu (pełny nick albo jednoznaczne imię) |
 | `/hunt kill <nick> [ile]` | Dodaje zabójstwa do wspólnego licznika |
 | `/hunt kills [strona]` | Pokazuje cały ranking na kolejnych stronach |
 | `/hunt killreset <nick>` | Zeruje wspólny licznik gracza |
@@ -184,7 +184,11 @@ Bot odczytuje `Data.lua` z GitHuba przed każdą dozwoloną komendą. Plik w rep
 
 Komendy zmieniające dane (`/hunt add`, `remove`, `kill`, `killreset`) dopasowują **pełny nick**, bez rozróżniania wielkości liter. Skrót nie usuwa wpisu ani nie zmienia jego licznika. `/hunt add Audit` tworzy osobnego gracza `Audit`, nawet gdy istnieje `Audit Alpha`; aktualizacja wymaga wpisania `Audit Alpha`.
 
-Odczyt danych nie wykonuje kodu Lua. Niepoprawny format, brak pliku lub błąd odczytu blokują zapis. Komendy zmieniające listę są wykonywane kolejno, a konflikt SHA z innym zapisem wymaga ponowienia komendy. Przy niepewnym wyniku połączenia najpierw sprawdź `/hunt list`.
+`/hunt add` dla gracza, który już jest na liście, nie zmienia autora, daty ani licznika. Bez nowego powodu bot tylko informuje, kto dodał wpis. Nowy powód może wpisać autor wpisu, Administrator lub moderator Hunt Listy; pozostali dostają odmowę, a plik się nie zmienia. Nick nie może zawierać znaku `|` (addon nie dopasuje takiej nazwy w grze), a wielokrotne spacje są zamieniane na jedną.
+
+`/hunt info` przyjmuje pełny nick albo samo imię, jeśli pasuje do dokładnie jednego wpisu. Przy kilku pasujących graczach bot wypisuje ich nicki i prosi o pełny nick.
+
+Odczyt danych nie wykonuje kodu Lua. Niepoprawny format, brak pliku lub błąd odczytu blokują zapis. Komendy zmieniające listę są wykonywane kolejno. Gdy plik zmieni się między odczytem a zapisem (konflikt SHA), bot do dwóch razy odczytuje go ponownie i nakłada zmianę na nowszą wersję; dopiero potem zgłasza błąd. Przy niepewnym wyniku połączenia najpierw sprawdź `/hunt list`.
 
 Testy regresji: w folderze `HuntListaBot` uruchom `npm ci --ignore-scripts` i `npm test`. CI sprawdza Node.js 22 i 26 na Windows. Testy obejmują zapis/odczyt tekstu Lua, role bota, stronicowanie w limitach Discorda, operacje na liście z atrapą GitHuba, pełne nazwy, ikony i przełączniki alertów, wykrywanie zabójcy, licznik, dźwięki oraz powiadomienia między symulowanymi klientami gildii z atrapami API WoW. Na Windows uruchamiają też Windows PowerShell 5.1: sprawdzają zgodność walidatora z parserem bota, podmianę plików, backup, błędy pobierania/zapisu, edycję ścieżki GUI oraz równoległe procesy updaterów. Testy Windows są pomijane na innych systemach. Nie wymagają tokenów ani połączenia z grą; pliki testowe powstają w izolowanych katalogach tymczasowych. Testy z atrapami nie zastępują próby w żywym kliencie Forever i na działającym bocie.
 
@@ -195,14 +199,19 @@ Testy regresji: w folderze `HuntListaBot` uruchom `npm ci --ignore-scripts` i `n
 ```
 HuntLista/          ← addon do skopiowania do AddOns
   HuntLista.toc
-  Core.lua
-  Alerts.lua
-  UI.lua
-  Death.lua
-  Data.lua
-HuntListaBot/       ← bot Discord + push na GitHub
+  Data.lua          ← lista graczy (zapisywana przez bota)
+  Core.lua          ← dane, komendy /hl, zdarzenia jednostek
+  UI.lua            ← okno /hl i przycisk przy minimapie
+  Alerts.lua        ← alerty i czaszki
+  Death.lua         ← okienko zabójcy po śmierci
+  Kills.lua         ← lokalny licznik zabójstw
+  KillDetection.lua ← wykrywanie zabójstw przez PARTY_KILL
+  GuildKills.lua    ← powiadomienia gildii
+HuntListaBot/       ← bot Discord + push na GitHub, testy w test/
 updater/            ← jednorazowy updater Windows
 auto-updater/       ← auto updater z GUI (co X minut)
+docs/               ← źródła API Forever i procedury testów w grze
+.github/workflows/  ← testy CI
 ```
 
 ---
