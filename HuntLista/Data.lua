@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-09.2",
-    lastUpdate = "2026-12-09 18:04",
+    version = "2026-12-09.3",
+    lastUpdate = "2026-12-09 20:14",
     updatedBy = "DiscordBot",
 
     players = {
@@ -796,6 +796,15 @@ HuntLista_Data = {
             reason = "",
             addedBy = "emwues",
             addedAt = "2026-11-09",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Warenz Velvetclaw"] = {
+            reason = "",
+            addedBy = "jacait",
+            addedAt = "2026-12-09",
             note = "",
             kills = "0",
             lastKillBy = "",
