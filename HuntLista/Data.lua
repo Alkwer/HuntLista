@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-09.4",
-    lastUpdate = "2026-12-09 20:26",
+    version = "2026-12-10.1",
+    lastUpdate = "2026-12-10 13:34",
     updatedBy = "DiscordBot",
 
     players = {
@@ -742,6 +742,15 @@ HuntLista_Data = {
             reason = "drugi przyjeb z kolegom co sie ruchaja w dupe",
             addedBy = "jacait",
             addedAt = "2026-12-05",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["test"] = {
+            reason = "",
+            addedBy = "frethborn",
+            addedAt = "2026-12-10",
             note = "",
             kills = "0",
             lastKillBy = "",
