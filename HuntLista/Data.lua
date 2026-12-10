@@ -4,8 +4,8 @@
 -- ============================================================
 
 HuntLista_Data = {
-    version = "2026-12-10.2",
-    lastUpdate = "2026-12-10 13:35",
+    version = "2026-12-10.3",
+    lastUpdate = "2026-12-10 18:49",
     updatedBy = "DiscordBot",
 
     players = {
@@ -157,6 +157,15 @@ HuntLista_Data = {
             reason = "na afku zabil pedal",
             addedBy = "frethborn",
             addedAt = "2026-11-11",
+            note = "",
+            kills = "0",
+            lastKillBy = "",
+            lastKillAt = "",
+        },
+        ["Dark Springz"] = {
+            reason = "pedal pierdolony tylko potrafi jak sie z mobami bije",
+            addedBy = "jacait",
+            addedAt = "2026-12-10",
             note = "",
             kills = "0",
             lastKillBy = "",
