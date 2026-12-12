@@ -141,7 +141,7 @@ test('Windows PowerShell 5.1 validates Lua and preserves live data and backups o
             players: { [payload]: { reason: payload, addedBy: payload, addedAt: payload, note: payload } } }), true);
     }
 
-    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'huntlista-updater-test-'));
+    const directory = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'huntlista-updater-test-')));
     try {
         fs.writeFileSync(path.join(directory, 'HuntLista.toc'), '');
         fs.writeFileSync(path.join(directory, 'cases.json'), JSON.stringify(cases), 'utf8');
@@ -158,9 +158,11 @@ test('Windows PowerShell 5.1 validates Lua and preserves live data and backups o
         for (const file of ['Update-HuntLista.ps1', 'HuntLista-Data.ps1']) {
             fs.copyFileSync(path.join(root, 'updater', file), path.join(directory, file));
         }
-        fs.writeFileSync(path.join(directory, 'updater-config.txt'), '\uFEFF' + directory, 'utf8');
+        // The PowerShell provider can use different path separators than the caller.
+        const fixturePath = directory.replaceAll('\\', '/');
+        fs.writeFileSync(path.join(directory, 'updater-config.txt'), '\uFEFF' + fixturePath, 'utf8');
         const runCli = mode => spawnSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
-            path.join(root, 'updater/test/Invoke-UpdaterFixture.ps1'), '-FixtureDirectory', directory, '-Mode', mode],
+            path.join(root, 'updater/test/Invoke-UpdaterFixture.ps1'), '-FixtureDirectory', fixturePath, '-Mode', mode],
         { encoding: 'utf8', timeout: 30000, windowsHide: true });
         const before = fs.readFileSync(path.join(directory, 'Data.lua'), 'utf8');
         const backup = fs.readFileSync(path.join(directory, 'Data.lua.bak'), 'utf8');
